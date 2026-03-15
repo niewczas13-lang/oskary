@@ -195,6 +195,39 @@
     letter-spacing: 0.3px;
   }
 
+  .ratings {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+    flex-wrap: wrap;
+    transition: opacity 0.3s;
+  }
+
+  .film-card.watched .ratings { opacity: 0.3; }
+
+  .rating-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.68rem;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 8px;
+    background: #1a1a24;
+    border: 1px solid #252530;
+  }
+
+  .rating-badge .r-label {
+    color: #666;
+    font-weight: 500;
+  }
+
+  .rating-badge .r-value { color: #e8e4df; }
+  .r-great { color: #5ebd7e !important; }
+  .r-good { color: #bfae6a !important; }
+  .r-ok { color: #d4a853 !important; }
+  .r-mid { color: #c47ab5 !important; }
+
   .nominations {
     display: inline-block;
     font-size: 0.7rem;
@@ -266,6 +299,12 @@
       <span class="nominations">16 nominacji</span>
       <span class="mood-tag">🌙 mroczny klimat</span>
       <span class="platform-tag stream">HBO Max</span>
+      <div class="ratings">
+        <span class="rating-badge"><span class="r-label">RT</span> <span class="r-value r-great">97%</span></span>
+        <span class="rating-badge"><span class="r-label">MC</span> <span class="r-value r-great">90</span></span>
+        <span class="rating-badge"><span class="r-label">IMDb</span> <span class="r-value r-good">7.5</span></span>
+        <span class="rating-badge"><span class="r-label">FW</span> <span class="r-value r-good">6.9</span></span>
+      </div>
     </div>
   </div>
 
@@ -278,6 +317,12 @@
       <span class="nominations">13 nominacji</span>
       <span class="mood-tag">💥 akcja + satyra</span>
       <span class="platform-tag stream">HBO Max</span>
+      <div class="ratings">
+        <span class="rating-badge"><span class="r-label">RT</span> <span class="r-value r-great">95%</span></span>
+        <span class="rating-badge"><span class="r-label">MC</span> <span class="r-value r-great">95</span></span>
+        <span class="rating-badge"><span class="r-label">IMDb</span> <span class="r-value r-great">8.1</span></span>
+        <span class="rating-badge"><span class="r-label">FW</span> <span class="r-value r-good">7.3</span></span>
+      </div>
     </div>
   </div>
 
@@ -290,6 +335,12 @@
       <span class="nominations">9 nominacji</span>
       <span class="mood-tag">🧟 gotycki dramat</span>
       <span class="platform-tag stream">Netflix</span>
+      <div class="ratings">
+        <span class="rating-badge"><span class="r-label">RT</span> <span class="r-value r-great">96%</span></span>
+        <span class="rating-badge"><span class="r-label">MC</span> <span class="r-value r-great">88</span></span>
+        <span class="rating-badge"><span class="r-label">IMDb</span> <span class="r-value r-good">7.4</span></span>
+        <span class="rating-badge"><span class="r-label">FW</span> <span class="r-value r-good">7.1</span></span>
+      </div>
     </div>
   </div>
 
@@ -302,6 +353,12 @@
       <span class="nominations">4 nominacje</span>
       <span class="mood-tag">🌲 poetycki dramat</span>
       <span class="platform-tag stream">Netflix</span>
+      <div class="ratings">
+        <span class="rating-badge"><span class="r-label">RT</span> <span class="r-value r-great">92%</span></span>
+        <span class="rating-badge"><span class="r-label">MC</span> <span class="r-value r-great">88</span></span>
+        <span class="rating-badge"><span class="r-label">IMDb</span> <span class="r-value r-good">7.2</span></span>
+        <span class="rating-badge"><span class="r-label">FW</span> <span class="r-value r-good">6.8</span></span>
+      </div>
     </div>
   </div>
 
@@ -314,6 +371,12 @@
       <span class="nominations">4 nominacje</span>
       <span class="mood-tag">🏎️ widowisko akcji</span>
       <span class="platform-tag stream">Apple TV</span>
+      <div class="ratings">
+        <span class="rating-badge"><span class="r-label">RT</span> <span class="r-value r-good">82%</span></span>
+        <span class="rating-badge"><span class="r-label">MC</span> <span class="r-value r-ok">68</span></span>
+        <span class="rating-badge"><span class="r-label">IMDb</span> <span class="r-value r-good">7.3</span></span>
+        <span class="rating-badge"><span class="r-label">FW</span> <span class="r-value r-good">7.0</span></span>
+      </div>
     </div>
   </div>
 
@@ -328,6 +391,12 @@
       <span class="nominations">4 nominacje</span>
       <span class="mood-tag">👽 czarna komedia</span>
       <span class="platform-tag pendrive">Pendrive</span>
+      <div class="ratings">
+        <span class="rating-badge"><span class="r-label">RT</span> <span class="r-value r-great">88%</span></span>
+        <span class="rating-badge"><span class="r-label">MC</span> <span class="r-value r-ok">72</span></span>
+        <span class="rating-badge"><span class="r-label">IMDb</span> <span class="r-value r-good">7.0</span></span>
+        <span class="rating-badge"><span class="r-label">FW</span> <span class="r-value r-good">6.7</span></span>
+      </div>
     </div>
   </div>
 
@@ -340,6 +409,12 @@
       <span class="nominations">9 nominacji</span>
       <span class="mood-tag">🏓 nerwowy dramat</span>
       <span class="platform-tag pendrive">Pendrive</span>
+      <div class="ratings">
+        <span class="rating-badge"><span class="r-label">RT</span> <span class="r-value r-great">93%</span></span>
+        <span class="rating-badge"><span class="r-label">MC</span> <span class="r-value r-great">90</span></span>
+        <span class="rating-badge"><span class="r-label">IMDb</span> <span class="r-value r-good">7.6</span></span>
+        <span class="rating-badge"><span class="r-label">FW</span> <span class="r-value r-good">7.2</span></span>
+      </div>
     </div>
   </div>
 
@@ -352,6 +427,12 @@
       <span class="nominations">9 nominacji</span>
       <span class="mood-tag">🎭 rodzinny dramat</span>
       <span class="platform-tag pendrive">Pendrive</span>
+      <div class="ratings">
+        <span class="rating-badge"><span class="r-label">RT</span> <span class="r-value r-great">97%</span></span>
+        <span class="rating-badge"><span class="r-label">MC</span> <span class="r-value r-great">86</span></span>
+        <span class="rating-badge"><span class="r-label">IMDb</span> <span class="r-value r-good">7.6</span></span>
+        <span class="rating-badge"><span class="r-label">FW</span> <span class="r-value r-good">7.0</span></span>
+      </div>
     </div>
   </div>
 
@@ -364,6 +445,12 @@
       <span class="nominations">8 nominacji</span>
       <span class="mood-tag">💔 łzawy dramat</span>
       <span class="platform-tag pendrive">Pendrive</span>
+      <div class="ratings">
+        <span class="rating-badge"><span class="r-label">RT</span> <span class="r-value r-great">87%</span></span>
+        <span class="rating-badge"><span class="r-label">MC</span> <span class="r-value r-great">84</span></span>
+        <span class="rating-badge"><span class="r-label">IMDb</span> <span class="r-value r-good">7.9</span></span>
+        <span class="rating-badge"><span class="r-label">FW</span> <span class="r-value r-good">7.4</span></span>
+      </div>
     </div>
   </div>
 
@@ -378,6 +465,12 @@
       <span class="nominations">4 nominacje</span>
       <span class="mood-tag">🔥 polityczny thriller</span>
       <span class="platform-tag unavail">Premiera 27.03</span>
+      <div class="ratings">
+        <span class="rating-badge"><span class="r-label">RT</span> <span class="r-value r-great">92%</span></span>
+        <span class="rating-badge"><span class="r-label">MC</span> <span class="r-value r-great">89</span></span>
+        <span class="rating-badge"><span class="r-label">IMDb</span> <span class="r-value r-good">7.3</span></span>
+        <span class="rating-badge"><span class="r-label">FW</span> <span class="r-value r-good">6.6</span></span>
+      </div>
     </div>
   </div>
 
