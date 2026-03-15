@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Oscary 2026 – Watchlist</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: #0a0a0f;
+    color: #e8e4df;
+    min-height: 100vh;
+    padding: 40px 20px 60px;
+  }
+
+  .container {
+    max-width: 720px;
+    margin: 0 auto;
+  }
+
+  header {
+    text-align: center;
+    margin-bottom: 48px;
+    position: relative;
+  }
+
+  header::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 3px;
+    background: linear-gradient(90deg, #d4a853, #f0d48a);
+    margin: 20px auto 0;
+    border-radius: 2px;
+  }
+
+  .trophy { font-size: 42px; margin-bottom: 8px; display: block; }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    font-size: 2.2rem;
+    letter-spacing: -0.5px;
+    background: linear-gradient(135deg, #d4a853 0%, #f5e6b8 40%, #d4a853 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .subtitle {
+    color: #777;
+    font-size: 0.85rem;
+    margin-top: 6px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .progress-bar {
+    background: #1a1a24;
+    border-radius: 20px;
+    height: 10px;
+    margin-bottom: 36px;
+    overflow: hidden;
+    border: 1px solid #2a2a36;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #d4a853, #f0d48a);
+    border-radius: 20px;
+    transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    width: 0%;
+  }
+
+  .progress-text {
+    text-align: center;
+    font-size: 0.8rem;
+    color: #888;
+    margin-bottom: 10px;
+    font-weight: 500;
+  }
+
+  .film-card {
+    background: #12121a;
+    border: 1px solid #1e1e2a;
+    border-radius: 12px;
+    padding: 20px 20px 20px 24px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    user-select: none;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .film-card:hover {
+    border-color: #2a2a3a;
+    background: #15151f;
+  }
+
+  .film-card.watched {
+    border-color: #2a3a25;
+    background: #111a14;
+  }
+
+  .film-card.watched .film-title {
+    text-decoration: line-through;
+    text-decoration-color: #d4a85366;
+    opacity: 0.5;
+  }
+
+  .film-card.watched .film-meta,
+  .film-card.watched .nominations {
+    opacity: 0.35;
+  }
+
+  .checkbox {
+    flex-shrink: 0;
+    width: 26px;
+    height: 26px;
+    border: 2px solid #3a3a4a;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 2px;
+    transition: all 0.3s ease;
+    font-size: 13px;
+  }
+
+  .film-card.watched .checkbox {
+    border-color: #d4a853;
+    background: #d4a853;
+    color: #0a0a0f;
+  }
+
+  .checkbox::after {
+    content: '✓';
+    opacity: 0;
+    font-weight: 700;
+    transition: opacity 0.2s;
+  }
+
+  .film-card.watched .checkbox::after {
+    opacity: 1;
+  }
+
+  .film-info { flex: 1; min-width: 0; }
+
+  .film-title {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 1.15rem;
+    margin-bottom: 4px;
+    transition: all 0.3s;
+  }
+
+  .film-meta {
+    font-size: 0.8rem;
+    color: #888;
+    margin-bottom: 8px;
+    line-height: 1.5;
+    transition: opacity 0.3s;
+  }
+
+  .director { color: #aaa; }
+
+  .film-desc {
+    font-size: 0.78rem;
+    color: #666;
+    line-height: 1.55;
+    margin-bottom: 10px;
+    font-style: italic;
+    transition: opacity 0.3s;
+  }
+
+  .film-card.watched .film-desc { opacity: 0.3; }
+
+  .mood-tag {
+    display: inline-block;
+    font-size: 0.65rem;
+    font-weight: 500;
+    padding: 2px 8px;
+    border-radius: 10px;
+    background: #1a1a24;
+    color: #999;
+    margin-left: 6px;
+    letter-spacing: 0.3px;
+  }
+
+  .nominations {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: #d4a853;
+    background: #d4a85315;
+    padding: 3px 10px;
+    border-radius: 20px;
+    letter-spacing: 0.5px;
+    transition: opacity 0.3s;
+  }
+
+  .platform-tag {
+    display: inline-block;
+    font-size: 0.68rem;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 20px;
+    margin-left: 4px;
+    letter-spacing: 0.3px;
+  }
+
+  .stream { background: #1a3a2a; color: #5ebd7e; }
+  .vod { background: #3a2a1a; color: #d4a853; }
+  .cinema { background: #2a1a2a; color: #c47ab5; }
+  .soon { background: #1a1a2e; color: #7a8adf; }
+  .pendrive { background: #2a2a1a; color: #bfae6a; }
+  .unavail { background: #2a1a1a; color: #c47070; }
+
+  .section-label {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #555;
+    margin: 32px 0 14px;
+    padding-left: 4px;
+  }
+
+  footer {
+    text-align: center;
+    margin-top: 40px;
+    padding-top: 24px;
+    border-top: 1px solid #1e1e2a;
+    color: #444;
+    font-size: 0.75rem;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <span class="trophy">🏆</span>
+    <h1>Oscary 2026</h1>
+    <div class="subtitle">Watchparty – Najlepszy Film</div>
+  </header>
+
+  <div class="progress-text" id="progressText">0 / 10 obejrzanych</div>
+  <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+
+  <div class="section-label">Streaming – w abonamencie</div>
+
+  <div class="film-card" data-id="grzesznicy" onclick="toggle(this)">
+    <div class="checkbox"></div>
+    <div class="film-info">
+      <div class="film-title">Grzesznicy</div>
+      <div class="film-meta"><span class="director">Ryan Coogler</span> · Michael B. Jordan</div>
+      <div class="film-desc">Lata 30., Mississippi. Bracia bliźniacy wracają do rodzinnego miasteczka, żeby otworzyć bar i zacząć od nowa. Ale coś mrocznego czai się w cieniach – horror z bluesem w tle, który łączy wampiry z historią rasizmu.</div>
+      <span class="nominations">16 nominacji</span>
+      <span class="mood-tag">🌙 mroczny klimat</span>
+      <span class="platform-tag stream">HBO Max</span>
+    </div>
+  </div>
+
+  <div class="film-card" data-id="bitwa" onclick="toggle(this)">
+    <div class="checkbox"></div>
+    <div class="film-info">
+      <div class="film-title">Jedna bitwa po drugiej</div>
+      <div class="film-meta"><span class="director">Paul Thomas Anderson</span> · Leonardo DiCaprio</div>
+      <div class="film-desc">Były rewolucjonista żyje w ukryciu od 16 lat, aż powraca jego śmiertelny wróg i znika córka. Ostra satyra z nagłymi zwrotami akcji – PTA kręci kino akcji na własnych zasadach. 2,5h leci szybko.</div>
+      <span class="nominations">13 nominacji</span>
+      <span class="mood-tag">💥 akcja + satyra</span>
+      <span class="platform-tag stream">HBO Max</span>
+    </div>
+  </div>
+
+  <div class="film-card" data-id="frankenstein" onclick="toggle(this)">
+    <div class="checkbox"></div>
+    <div class="film-info">
+      <div class="film-title">Frankenstein</div>
+      <div class="film-meta"><span class="director">Guillermo del Toro</span> · Oscar Isaac, Jacob Elordi</div>
+      <div class="film-desc">Del Toro wraca do gotyckiej klasyki Mary Shelley. Doktor Frankenstein i jego stworzenie spotykają się po raz ostatni. Mroczne, wizualnie oszałamiające, z nutą fantasy – jak każdy del Toro.</div>
+      <span class="nominations">9 nominacji</span>
+      <span class="mood-tag">🧟 gotycki dramat</span>
+      <span class="platform-tag stream">Netflix</span>
+    </div>
+  </div>
+
+  <div class="film-card" data-id="sny" onclick="toggle(this)">
+    <div class="checkbox"></div>
+    <div class="film-info">
+      <div class="film-title">Sny o pociągach</div>
+      <div class="film-meta"><span class="director">Clint Bentley</span> · Joel Edgerton, Felicity Jones</div>
+      <div class="film-desc">Ameryka początku XX w. Robert buduje kolej, zakłada rodzinę, a potem los wywraca wszystko do góry nogami. Cichy, pięknie nakręcony dramat o życiu, stracie i przyrodzie. Na spokojny, refleksyjny wieczór.</div>
+      <span class="nominations">4 nominacje</span>
+      <span class="mood-tag">🌲 poetycki dramat</span>
+      <span class="platform-tag stream">Netflix</span>
+    </div>
+  </div>
+
+  <div class="film-card" data-id="f1" onclick="toggle(this)">
+    <div class="checkbox"></div>
+    <div class="film-info">
+      <div class="film-title">F1: Film</div>
+      <div class="film-meta"><span class="director">Joseph Kosinski</span> · Brad Pitt</div>
+      <div class="film-desc">Brad Pitt jako legenda F1, która wraca po 30 latach, żeby uratować podupadający zespół. Kręcone na prawdziwych torach podczas Grand Prix – widowisko z adrenaliną i rykiem silników. Popcornowy seans.</div>
+      <span class="nominations">4 nominacje</span>
+      <span class="mood-tag">🏎️ widowisko akcji</span>
+      <span class="platform-tag stream">Apple TV</span>
+    </div>
+  </div>
+
+  <div class="section-label">🔌 Film z pendrive'a</div>
+
+  <div class="film-card" data-id="bugonia" onclick="toggle(this)">
+    <div class="checkbox"></div>
+    <div class="film-info">
+      <div class="film-title">Bugonia</div>
+      <div class="film-meta"><span class="director">Yorgos Lanthimos</span> · Emma Stone</div>
+      <div class="film-desc">Dwóch napalonych na teorie spiskowe gości porywa CEO korporacji, bo uważają, że jest kosmitką. Czarny humor, absurd i napięcie – Lanthimos w swoim żywiole. Dziwne, ale wciąga.</div>
+      <span class="nominations">4 nominacje</span>
+      <span class="mood-tag">👽 czarna komedia</span>
+      <span class="platform-tag pendrive">Pendrive</span>
+    </div>
+  </div>
+
+  <div class="film-card" data-id="marty" onclick="toggle(this)">
+    <div class="checkbox"></div>
+    <div class="film-info">
+      <div class="film-title">Wielki Marty</div>
+      <div class="film-meta"><span class="director">Josh Safdie</span> · Timothée Chalamet</div>
+      <div class="film-desc">Lata 50. – ekscentryczny gość chce zostać mistrzem świata w ping-pongu i jest gotów poświęcić wszystko. Chalamet na pełnych obrotach, Safdie robi z tego nerwowe, szalone kino o obsesji i ambicji.</div>
+      <span class="nominations">9 nominacji</span>
+      <span class="mood-tag">🏓 nerwowy dramat</span>
+      <span class="platform-tag pendrive">Pendrive</span>
+    </div>
+  </div>
+
+  <div class="film-card" data-id="wartosc" onclick="toggle(this)">
+    <div class="checkbox"></div>
+    <div class="film-info">
+      <div class="film-title">Wartość sentymentalna</div>
+      <div class="film-meta"><span class="director">Joachim Trier</span> · Stellan Skarsgård, Renate Reinsve</div>
+      <div class="film-desc">Ojciec-reżyser proponuje córce główną rolę w swoim filmie, ta odmawia, a angaż dostaje Amerykanka. Rodzinne dramaty, ego, zazdrość i miłość pod jednym dachem. Kameralne kino skandynawskie, trochę śmieszne, trochę bolesne.</div>
+      <span class="nominations">9 nominacji</span>
+      <span class="mood-tag">🎭 rodzinny dramat</span>
+      <span class="platform-tag pendrive">Pendrive</span>
+    </div>
+  </div>
+
+  <div class="film-card" data-id="hamnet" onclick="toggle(this)">
+    <div class="checkbox"></div>
+    <div class="film-info">
+      <div class="film-title">Hamnet</div>
+      <div class="film-meta"><span class="director">Chloé Zhao</span> · Jessie Buckley, Paul Mescal</div>
+      <div class="film-desc">Historia żony Szekspira i śmierci ich syna Hamneta, która zainspirowała Hamleta. Piękne zdjęcia, Buckley gra rolę życia. Przygotuj chusteczki – to kino, które łamie serce i je naprawia.</div>
+      <span class="nominations">8 nominacji</span>
+      <span class="mood-tag">💔 łzawy dramat</span>
+      <span class="platform-tag pendrive">Pendrive</span>
+    </div>
+  </div>
+
+  <div class="section-label">⏳ Jeszcze niedostępny</div>
+
+  <div class="film-card" data-id="tajny" onclick="toggle(this)">
+    <div class="checkbox"></div>
+    <div class="film-info">
+      <div class="film-title">Tajny agent</div>
+      <div class="film-meta"><span class="director">Kleber Mendonça Filho</span> · Wagner Moura</div>
+      <div class="film-desc">Brazylia lat 70., dyktatura. Naukowiec wraca do Recife po syna, ale miasto tonie w przemocy i karnawałowym szaleństwie. Rekiny, zabójcy, polityka – gęsty thriller, nagrodzony w Cannes za reżyserię.</div>
+      <span class="nominations">4 nominacje</span>
+      <span class="mood-tag">🔥 polityczny thriller</span>
+      <span class="platform-tag unavail">Premiera 27.03</span>
+    </div>
+  </div>
+
+  <footer>Gala: 15/16 marca 2026 · Dolby Theatre · Conan O'Brien</footer>
+</div>
+
+<script>
+  const STATE_KEY = 'oscary2026_watched';
+
+  function loadState() {
+    try {
+      return JSON.parse(localStorage.getItem(STATE_KEY)) || {};
+    } catch { return {}; }
+  }
+
+  function saveState(state) {
+    localStorage.setItem(STATE_KEY, JSON.stringify(state));
+  }
+
+  function updateProgress() {
+    const total = document.querySelectorAll('.film-card').length;
+    const watched = document.querySelectorAll('.film-card.watched').length;
+    document.getElementById('progressText').textContent = watched + ' / ' + total + ' obejrzanych';
+    document.getElementById('progressFill').style.width = (watched / total * 100) + '%';
+  }
+
+  function toggle(card) {
+    card.classList.toggle('watched');
+    const state = loadState();
+    const id = card.dataset.id;
+    state[id] = card.classList.contains('watched');
+    saveState(state);
+    updateProgress();
+  }
+
+  // restore on load
+  const state = loadState();
+  document.querySelectorAll('.film-card').forEach(card => {
+    if (state[card.dataset.id]) card.classList.add('watched');
+  });
+  updateProgress();
+</script>
+</body>
+</html>
